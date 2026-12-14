@@ -1,0 +1,1989 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>盛艾敬中输指引</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2338bdf8'/%3E%3Cpath d='M32 48S14 37.5 14 25.5C14 19.7 18.5 16 23.5 16c3.6 0 6.7 1.9 8.5 4.8C33.8 17.9 36.9 16 40.5 16 45.5 16 50 19.7 50 25.5 50 37.5 32 48 32 48z' fill='%23fff'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --sky-50: #f0f9ff;
+      --sky-100: #e0f2fe;
+      --sky-200: #bae6fd;
+      --sky-300: #7dd3fc;
+      --sky-400: #38bdf8;
+      --sky-500: #0ea5e9;
+      --sky-600: #0284c7;
+      --sky-700: #0369a1;
+      --deep: #0f3b57;
+      --pink: #ff8fb8;
+      --yellow: #ffe08a;
+      --red: #e11d48;
+      --red-bg: #fff1f2;
+      --green: #16a34a;
+      --green-bg: #ecfdf5;
+      --text: #17324a;
+      --muted: #64748b;
+      --card: rgba(255,255,255,.94);
+      --shadow: 0 14px 34px rgba(14,116,144,.13);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(125,211,252,.35), transparent 30%),
+        radial-gradient(circle at 88% 18%, rgba(255,143,184,.22), transparent 28%),
+        linear-gradient(180deg, #eaf7ff 0%, #f7fcff 42%, #ffffff 100%);
+      line-height: 1.7;
+    }
+    button, input, select, textarea { font: inherit; }
+    a { color: var(--sky-700); }
+    .wrap { width: min(980px, calc(100% - 28px)); margin: 0 auto; }
+
+    /* 顶部导航 */
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(240,249,255,.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(125,211,252,.35);
+    }
+    .topnav .wrap { display: flex; align-items: center; gap: 12px; min-height: 58px; }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 900; color: var(--sky-700); white-space: nowrap; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 12px;
+      display: grid; place-items: center; color: #fff;
+      background: linear-gradient(135deg, var(--sky-400), var(--sky-600));
+      box-shadow: 0 8px 18px rgba(14,165,233,.25);
+    }
+    .nav-links { display: flex; gap: 4px; overflow-x: auto; margin-left: auto; scrollbar-width: none; }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a {
+      flex: none;
+      text-decoration: none;
+      color: var(--sky-700);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 10px;
+      border-radius: 999px;
+    }
+    .nav-links a:hover { background: var(--sky-100); }
+    .nav-toggle {
+      display: none;
+      margin-left: auto;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border: 2px solid #bae6fd;
+      border-radius: 15px;
+      background: rgba(255,255,255,.92);
+      box-shadow: 0 8px 18px rgba(14,165,233,.16);
+      cursor: pointer;
+      place-items: center;
+    }
+    .nav-toggle span,
+    .nav-toggle::before,
+    .nav-toggle::after {
+      content: "";
+      display: block;
+      width: 18px;
+      height: 2px;
+      border-radius: 999px;
+      background: #0284c7;
+      transition: transform .22s ease, opacity .22s ease;
+    }
+    .nav-toggle span { margin: 3px 0; }
+    .nav-toggle[aria-expanded="true"] span { opacity: 0; }
+    .nav-toggle[aria-expanded="true"]::before { transform: translateY(5px) rotate(45deg); }
+    .nav-toggle[aria-expanded="true"]::after { transform: translateY(-5px) rotate(-45deg); }
+
+    /* Hero */
+    .hero { padding: 34px 0 18px; }
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 32px;
+      padding: 30px 26px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(255,224,138,.55), transparent 24%),
+        radial-gradient(circle at 12% 85%, rgba(255,143,184,.45), transparent 28%),
+        linear-gradient(135deg, #38bdf8 0%, #0ea5e9 48%, #0369a1 100%);
+      box-shadow: var(--shadow);
+    }
+    .hero-card::after {
+      content: "AIJING";
+      position: absolute;
+      right: -10px;
+      bottom: -28px;
+      font-size: 92px;
+      font-weight: 1000;
+      color: rgba(255,255,255,.12);
+      letter-spacing: -4px;
+      pointer-events: none;
+    }
+    .hero-kicker { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.35); padding: 5px 11px; border-radius: 999px; font-size: 13px; font-weight: 800; }
+    .hero h1 { margin: 14px 0 8px; font-size: clamp(30px, 7vw, 52px); line-height: 1.08; letter-spacing: -1px; }
+    .hero p { margin: 0; max-width: 720px; color: rgba(255,255,255,.92); font-size: 15px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      border: 0; border-radius: 15px; padding: 12px 16px;
+      font-weight: 800; cursor: pointer; text-decoration: none;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .btn:active { transform: scale(.98); }
+    .btn-white { background: #fff; color: var(--sky-700); box-shadow: 0 10px 22px rgba(3,105,161,.2); }
+    .btn-ghost { background: rgba(255,255,255,.16); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+    .btn-primary { background: linear-gradient(135deg, var(--sky-500), var(--sky-700)); color: #fff; box-shadow: 0 10px 22px rgba(14,165,233,.22); }
+    .btn-pink { background: linear-gradient(135deg, #fb7185, #e11d48); color: #fff; box-shadow: 0 10px 22px rgba(225,29,72,.2); }
+    .btn-light { background: var(--sky-100); color: var(--sky-700); }
+    .btn-block { width: 100%; }
+
+    .core-banner {
+      margin-top: 16px;
+      border-radius: 24px;
+      padding: 18px;
+      background: var(--red-bg);
+      border: 2px solid #fecdd3;
+      box-shadow: var(--shadow);
+    }
+    .core-banner h2 { margin: 0 0 8px; color: var(--red); font-size: 20px; }
+    .core-banner p { margin: 6px 0; font-size: 14px; color: #9f1239; }
+    .core-banner .muted { color: #be123c; }
+    .bar-name {
+      display: inline-block;
+      margin: 6px 0;
+      padding: 8px 12px;
+      border-radius: 14px;
+      background: #fff;
+      color: var(--red);
+      font-weight: 900;
+      border: 1px dashed #fb7185;
+      word-break: break-all;
+      text-decoration: none;
+    }
+    .bar-name:hover { background: #fff1f2; }
+    .do-dont { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .do, .dont { border-radius: 16px; padding: 12px; font-size: 13px; }
+    .do { background: var(--green-bg); color: #166534; border: 1px solid #bbf7d0; }
+    .dont { background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; }
+
+    section { padding: 26px 0; }
+    .section-head { margin-bottom: 14px; }
+    .section-head .eyebrow { color: var(--sky-600); font-weight: 900; font-size: 13px; letter-spacing: .08em; }
+    .section-head h2 { margin: 4px 0 6px; font-size: clamp(23px, 5vw, 32px); line-height: 1.2; color: var(--deep); }
+    .section-head p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(186,230,253,.7);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 18px; color: var(--deep); }
+    .card p { margin: 6px 0; font-size: 14px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+    .definition-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .def-card { background: #fff; border-radius: 20px; padding: 16px; border: 1px solid var(--sky-100); }
+    .def-card .num { width: 34px; height: 34px; border-radius: 12px; display: grid; place-items: center; background: var(--sky-100); color: var(--sky-700); font-weight: 900; margin-bottom: 8px; }
+    .def-card b { display: block; margin-bottom: 4px; color: var(--deep); }
+    .def-card p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    /* 三种方式 */
+    .route-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .route-card {
+      position: relative;
+      text-align: left;
+      border: 0;
+      border-radius: 26px;
+      padding: 20px;
+      background: #fff;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      overflow: hidden;
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .route-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 8px; background: linear-gradient(90deg, var(--sky-400), var(--sky-600)); }
+    .route-card:nth-child(2)::before { background: linear-gradient(90deg, #34d399, #059669); }
+    .route-card:nth-child(3)::before { background: linear-gradient(90deg, #fbbf24, #f97316); }
+    .route-icon { width: 52px; height: 52px; border-radius: 18px; display: grid; place-items: center; font-size: 26px; background: var(--sky-100); }
+    .route-card:nth-child(2) .route-icon { background: #d1fae5; }
+    .route-card:nth-child(3) .route-icon { background: #fef3c7; }
+    .route-card h3 { margin: 4px 0 0; font-size: 21px; color: var(--deep); }
+    .route-card p { margin: 0; font-size: 13px; color: var(--muted); }
+    .route-card .route-tag { margin-top: auto; display: inline-flex; align-items: center; gap: 6px; color: var(--sky-700); font-weight: 900; font-size: 14px; }
+    .route-card:hover { transform: translateY(-3px); }
+
+    /* 路线详情弹层 */
+    .route-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      background: #f4fbff;
+      overflow-y: auto;
+    }
+    .route-overlay.open { display: block; }
+    .route-top {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      background: rgba(240,249,255,.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--sky-100);
+    }
+    .route-top h2 { margin: 0; font-size: 18px; flex: 1; color: var(--deep); }
+    .icon-btn { width: 38px; height: 38px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 6px 16px rgba(14,116,144,.12); font-size: 20px; cursor: pointer; }
+    .route-panel { display: none; width: min(820px, calc(100% - 28px)); margin: 0 auto; padding: 18px 0 40px; }
+    .route-panel.active { display: block; }
+    .route-hero { border-radius: 26px; padding: 22px; color: #fff; margin-bottom: 14px; background: linear-gradient(135deg, var(--sky-500), var(--sky-700)); }
+    .route-hero.green { background: linear-gradient(135deg, #10b981, #047857); }
+    .route-hero.orange { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+    .route-hero h2 { margin: 0 0 6px; font-size: 26px; }
+    .route-hero p { margin: 0; color: rgba(255,255,255,.92); font-size: 14px; }
+    .step-list { counter-reset: step; list-style: none; padding: 0; margin: 0; }
+    .step-list li {
+      position: relative;
+      background: #fff;
+      border: 1px solid var(--sky-100);
+      border-radius: 18px;
+      padding: 14px 14px 14px 58px;
+      margin-bottom: 10px;
+      box-shadow: 0 8px 20px rgba(14,116,144,.07);
+    }
+    .step-list li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 14px; top: 14px;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--sky-500);
+      color: #fff;
+      font-weight: 900;
+    }
+    .step-list b { display: block; color: var(--deep); margin-bottom: 2px; }
+    .step-list span { font-size: 13px; color: var(--muted); }
+    .warn-box { border-radius: 18px; padding: 14px; background: var(--red-bg); border: 1px solid #fecdd3; color: #9f1239; font-size: 13px; }
+    .ok-box { border-radius: 18px; padding: 14px; background: var(--green-bg); border: 1px solid #bbf7d0; color: #166534; font-size: 13px; }
+
+    /* 专辑/特典 */
+    .album-type { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .type-card { background: #fff; border-radius: 18px; padding: 15px; border: 1px solid var(--sky-100); }
+    .type-card h4 { margin: 0 0 6px; color: var(--sky-700); font-size: 16px; }
+    .type-card p { margin: 0; font-size: 13px; color: var(--muted); }
+    .flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .flow-item { background: #fff; border-radius: 18px; padding: 14px; text-align: center; border: 1px dashed var(--sky-300); }
+    .flow-item .big { font-size: 26px; margin-bottom: 6px; }
+    .flow-item b { display: block; color: var(--deep); }
+    .flow-item span { font-size: 12px; color: var(--muted); }
+    .mechanism { border-left: 5px solid var(--sky-400); }
+    .mechanism.pink { border-left-color: var(--pink); }
+    .mechanism.yellow { border-left-color: #f59e0b; }
+    .chip { display: inline-flex; align-items: center; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 800; background: var(--sky-100); color: var(--sky-700); margin: 0 6px 6px 0; }
+    .chip.hot { background: #ffe4e6; color: #be123c; }
+    .chip.good { background: #dcfce7; color: #166534; }
+
+    .channel-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .channel { background: #fff; border-radius: 18px; padding: 15px; border: 1px solid var(--sky-100); }
+    .channel h4 { margin: 0 0 8px; color: var(--deep); }
+    .channel p { margin: 0; font-size: 13px; color: var(--muted); }
+    .platform-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+    .platform-item { background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 14px; padding: 10px 12px; font-size: 13px; font-weight: 800; color: #075985; }
+    .platform-note { margin: 10px 0 0; padding: 10px 12px; border: 1px dashed #7dd3fc; border-radius: 14px; background: #f0f9ff; color: #075985; font-size: 13px; line-height: 1.7; font-weight: 800; }
+    .mini-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .mini-list div { background: #fff; border: 1px solid var(--sky-100); border-radius: 14px; padding: 10px 12px; font-size: 13px; color: var(--muted); }
+    .mini-list b { display: block; color: var(--sky-700); margin-bottom: 2px; }
+    .card-guide { display: grid; gap: 10px; }
+    .card-guide-item { background: #fff; border: 1px solid var(--sky-100); border-radius: 18px; padding: 12px 14px; }
+    .card-guide-item h3 { margin: 0 0 6px; color: var(--sky-700); font-size: 15px; line-height: 1.4; }
+    .card-guide-item p { margin: 4px 0; font-size: 13px; color: var(--muted); line-height: 1.75; }
+    .calc { background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 16px; padding: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.9; overflow-x: auto; color: #334155; }
+    .term-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .term-grid div { background: #f0f9ff; border-radius: 14px; padding: 10px 12px; font-size: 13px; color: var(--muted); }
+    .term-grid b { color: var(--sky-700); }
+    .safety-list { margin: 0; padding-left: 20px; font-size: 13px; color: var(--muted); }
+    .safety-list li { margin: 6px 0; }
+    .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .gallery figure { margin: 0; background: #fff; border-radius: 18px; overflow: hidden; border: 1px solid var(--sky-100); }
+    .gallery img { width: 100%; display: block; max-height: 520px; object-fit: cover; object-position: top; }
+    .gallery figcaption { padding: 10px 12px; font-size: 12px; color: var(--muted); }
+
+    .timeline { position: relative; padding-left: 22px; }
+    .timeline::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 3px; border-radius: 99px; background: linear-gradient(var(--sky-300), var(--sky-500)); }
+    .tl-item { position: relative; margin-bottom: 14px; }
+    .tl-item::before { content: ""; position: absolute; left: -22px; top: 5px; width: 13px; height: 13px; border-radius: 50%; background: var(--sky-500); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--sky-200); }
+    .tl-item b { color: var(--deep); }
+    .tl-item p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+
+    details { background: #fff; border: 1px solid var(--sky-100); border-radius: 18px; padding: 14px 16px; margin-bottom: 10px; box-shadow: 0 8px 20px rgba(14,116,144,.06); }
+    summary { cursor: pointer; font-weight: 900; color: var(--deep); }
+    details p { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
+
+    /* 留言板 */
+    .msg-notice { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; border-radius: 18px; padding: 13px; font-size: 13px; margin-bottom: 12px; }
+    .cloud-board { text-align: center; padding: 24px 18px; background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%); border: 2px dashed #7dd3fc; }
+    .cloud-board-icon { width: 70px; height: 70px; margin: 0 auto 14px; border-radius: 24px; display: grid; place-items: center; background: #f1f9e8; border: 2.5px solid #fff; box-shadow: 0 7px 0 #dcefc8, 0 12px 22px rgba(111,168,90,.14); }
+    .cloud-board-icon svg { width: 42px; height: 42px; }
+    .cloud-board h3 { margin: 0 0 8px; color: var(--deep); font-size: 20px; }
+    .cloud-board p { margin: 0 auto; max-width: 620px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .cloud-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 18px 0 14px; }
+    .cloud-actions .btn { min-width: 190px; }
+    .cloud-notes { list-style: none; padding: 0; margin: 14px auto 0; max-width: 620px; display: grid; gap: 8px; text-align: left; }
+    .cloud-notes li { position: relative; padding: 10px 12px 10px 34px; border-radius: 15px; background: rgba(255,255,255,.78); border: 1px solid #e0f2fe; color: #475569; font-size: 13px; line-height: 1.55; }
+    .cloud-notes li::before { content: "✿"; position: absolute; left: 12px; top: 9px; color: #38bdf8; font-weight: 900; }
+    .msg-notice.cloud-ok { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+    .msg-notice.cloud-error { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+    .msg-notice.cloud-loading { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
+    .filter-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; }
+    .filter-row button { flex: none; border: 1px solid var(--sky-200); background: #fff; color: var(--sky-700); border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .filter-row button.active { background: var(--sky-600); color: #fff; border-color: var(--sky-600); }
+    .board-toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; }
+    .sort-control { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 900; color: var(--deep); }
+    .sort-control select { border: 1px solid var(--sky-200); border-radius: 999px; padding: 7px 10px; background: #fff; color: var(--sky-700); font-size: 12px; font-weight: 800; outline: none; }
+    .tool-btn { border: 1px solid var(--sky-200); background: #fff; color: var(--sky-700); border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: 900; cursor: pointer; }
+    .tool-btn.active { background: var(--sky-600); color: #fff; border-color: var(--sky-600); }
+    .board-privacy { margin: -2px 0 12px; padding: 10px 12px; border-radius: 14px; background: #fffbeb; border: 1px dashed #fcd34d; color: #92400e; font-size: 12px; line-height: 1.65; }
+    .msg-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+    .msg-delete { border: 1px solid #fecdd3; background: #fff1f2; color: #be123c; border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 900; cursor: pointer; }
+    .msg-delete:hover { background: #ffe4e6; }
+    .mine-badge { display: inline-block; padding: 1px 7px; border-radius: 999px; background: #ecfeff; color: #0e7490; font-size: 10px; font-weight: 900; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 13px; font-weight: 900; margin-bottom: 6px; color: var(--deep); }
+    .field input, .field select, .field textarea { width: 100%; border: 1px solid #dbeafe; border-radius: 14px; padding: 11px 12px; background: #fff; outline: none; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--sky-400); box-shadow: 0 0 0 3px rgba(56,189,248,.15); }
+    .field textarea { min-height: 84px; resize: vertical; }
+    .upload-label { display: inline-flex; align-items: center; gap: 6px; border: 1px dashed var(--sky-300); border-radius: 14px; padding: 9px 12px; font-size: 12px; color: var(--sky-700); cursor: pointer; background: #fff; }
+    .upload-label input { display: none; }
+    .thumb-preview { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .thumb-preview img { width: 64px; height: 64px; object-fit: cover; border-radius: 12px; border: 1px solid var(--sky-100); }
+    .msg-card { background: #fff; border: 1px solid var(--sky-100); border-radius: 20px; padding: 14px; margin-bottom: 12px; }
+    .msg-head { display: flex; align-items: center; gap: 9px; margin-bottom: 7px; }
+    .avatar { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 900; background: linear-gradient(135deg, var(--sky-400), var(--sky-700)); flex: none; }
+    .msg-name { font-weight: 900; font-size: 14px; color: var(--deep); }
+    .msg-time { font-size: 11px; color: var(--muted); }
+    .msg-text { font-size: 14px; white-space: pre-wrap; word-break: break-word; }
+    .msg-images { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .msg-images img { width: 92px; height: 92px; object-fit: cover; border-radius: 14px; border: 1px solid var(--sky-100); }
+    .reply-box { margin-top: 10px; padding: 11px; border-radius: 16px; background: #f0f9ff; }
+    .reply-box .reply-box { background: #fff; border: 1px solid #e0f2fe; }
+    .reply-form { margin-top: 9px; display: grid; gap: 8px; }
+    .reply-form textarea { min-height: 56px; }
+    .official { display: inline-block; margin-left: 5px; padding: 1px 7px; border-radius: 999px; background: #dbeafe; color: #1d4ed8; font-size: 10px; font-weight: 900; }
+    .footer { padding: 30px 0 42px; text-align: center; color: var(--muted); font-size: 12px; }
+    .footer .bar-name { font-size: 13px; }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 22px, 980px); }
+      .hero { padding-top: 22px; }
+      .hero-card { padding: 24px 18px; border-radius: 26px; }
+      .do-dont, .definition-grid, .grid-2, .grid-3, .route-grid, .album-type, .flow, .channel-list, .gallery, .platform-grid, .mini-list, .term-grid { grid-template-columns: 1fr; }
+      .route-card { min-height: auto; }
+      .topnav .wrap { position: relative; min-height: 56px; }
+      .nav-toggle { display: grid; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        right: 0;
+        margin: 0;
+        padding: 10px;
+        flex-direction: column;
+        gap: 6px;
+        overflow: visible;
+        background: rgba(255,255,255,.98);
+        border: 2px dashed #7dd3fc;
+        border-radius: 24px;
+        box-shadow: 0 16px 34px rgba(2,132,199,.18);
+        z-index: 60;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a {
+        width: 100%;
+        padding: 11px 14px;
+        text-align: center;
+        font-size: 14px;
+        background: #f0f9ff;
+      }
+      .card { padding: 16px; }
+      .gallery img { max-height: 420px; }
+    }
+    /* ===== 天蓝可爱图标风视觉升级 ===== */
+    body {
+      background-color: #eaf8ff;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(125,211,252,.38), transparent 30%),
+        radial-gradient(circle at 88% 12%, rgba(255,143,184,.22), transparent 28%),
+        radial-gradient(#bdeaff 1.15px, transparent 1.15px),
+        linear-gradient(180deg, #e7f7ff 0%, #f8fdff 46%, #ffffff 100%);
+      background-size: auto, auto, 26px 26px, 100% 100%;
+      background-attachment: fixed;
+    }
+    nav, header, main, footer { position: relative; z-index: 1; }
+    .topnav {
+      background: rgba(255,255,255,.76);
+      border-bottom: 2px dashed rgba(125,211,252,.75);
+      border-radius: 0 0 30px 30px;
+      box-shadow: 0 10px 30px rgba(14,165,233,.08);
+    }
+    .brand-mark {
+      border-radius: 17px;
+      background: linear-gradient(135deg, #7dd3fc, #0284c7);
+      box-shadow: 0 10px 20px rgba(2,132,199,.28), inset 0 2px 0 rgba(255,255,255,.45);
+    }
+    .nav-links a { border: 1px solid transparent; transition: .2s ease; }
+    .nav-links a:hover { background: #e0f2fe; border-color: #bae6fd; transform: translateY(-1px); }
+
+    .hero { padding-top: 30px; }
+    .hero-card {
+      border: 3px solid rgba(255,255,255,.78);
+      border-radius: 38px;
+      box-shadow: 0 26px 70px rgba(2,132,199,.28);
+      background:
+        radial-gradient(circle at 88% 12%, rgba(255,224,138,.72), transparent 23%),
+        radial-gradient(circle at 8% 88%, rgba(255,143,184,.52), transparent 25%),
+        linear-gradient(135deg, #7dd3fc 0%, #38bdf8 46%, #0284c7 100%);
+    }
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 2px dashed rgba(255,255,255,.48);
+      border-radius: 29px;
+      pointer-events: none;
+    }
+    .hero-card::after { content: none; }
+    .hero-kicker {
+      background: rgba(255,255,255,.24);
+      border: 1.5px solid rgba(255,255,255,.48);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.35);
+    }
+    .hero h1 { text-shadow: 0 5px 0 rgba(2,132,199,.16), 0 12px 28px rgba(2,132,199,.22); }
+    .hero-actions .btn { border-radius: 999px; padding: 13px 21px; border: 2px solid rgba(255,255,255,.65); }
+    .btn-white { box-shadow: 0 12px 26px rgba(3,105,161,.24); }
+    .btn-primary, .btn-dark, .btn-pink { border-radius: 999px; }
+
+    .hero-sticker {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      z-index: 2;
+      filter: drop-shadow(0 12px 14px rgba(2,132,199,.22));
+      animation: floaty 5.5s ease-in-out infinite;
+    }
+    .hs-1 { top: 18px; right: 28px; width: 64px; transform: rotate(12deg); }
+    .hs-2 { bottom: 22px; right: 118px; width: 48px; animation-delay: .8s; }
+    .hs-3 { bottom: 18px; left: 28px; width: 72px; animation-delay: 1.4s; }
+    @keyframes floaty { 0%,100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+
+    .core-banner {
+      position: relative;
+      border: 2px solid #fda4af;
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at 96% 8%, rgba(255,224,138,.55), transparent 22%),
+        linear-gradient(135deg, #fff1f2, #fff7ed);
+      box-shadow: 0 16px 38px rgba(225,29,72,.10);
+      overflow: hidden;
+    }
+    .core-banner::after {
+      content: "!";
+      position: absolute;
+      right: 18px;
+      top: -28px;
+      font-size: 130px;
+      font-weight: 1000;
+      color: rgba(225,29,72,.08);
+      line-height: 1;
+    }
+    .bar-name { border-radius: 999px; padding: 9px 14px; box-shadow: 0 8px 18px rgba(225,29,72,.10); }
+
+    .section-head .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      border: 1px solid #bae6fd;
+    }
+    .section-head h2 {
+      display: inline-block;
+      padding-bottom: 5px;
+      border-bottom: 4px solid #bae6fd;
+      border-radius: 999px;
+    }
+    .card {
+      background: rgba(255,255,255,.93);
+      border: 2px solid #c7ecff;
+      border-radius: 28px;
+      box-shadow: 0 14px 34px rgba(14,165,233,.11);
+      backdrop-filter: blur(10px);
+    }
+    .card h3 { display: flex; align-items: center; gap: 9px; }
+    .card h3::before {
+      content: "";
+      width: 11px;
+      height: 11px;
+      flex: none;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7dd3fc, #0284c7);
+      box-shadow: 0 0 0 5px #e0f2fe;
+    }
+
+    .route-card {
+      border: 2px solid #c7ecff;
+      border-radius: 32px;
+      background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+      box-shadow: 0 16px 36px rgba(14,165,233,.12);
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+    .route-card::after {
+      content: "";
+      position: absolute;
+      right: -34px;
+      bottom: -34px;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(125,211,252,.35), transparent 70%);
+    }
+    .route-card:hover { transform: translateY(-6px) rotate(-.4deg); border-color: #7dd3fc; box-shadow: 0 22px 46px rgba(14,165,233,.20); }
+    .route-icon {
+      width: 66px;
+      height: 66px;
+      border-radius: 23px;
+      background: #fff;
+      border: 2px solid #e0f2fe;
+      box-shadow: 0 10px 20px rgba(14,165,233,.14);
+      transition: transform .22s ease;
+    }
+    .route-card:hover .route-icon { transform: rotate(-8deg) scale(1.06); }
+    .route-icon svg, .route-icon img { width: 38px; height: 38px; object-fit: contain; }
+    .route-card:nth-child(2) .route-icon { background: #ecfdf5; border-color: #a7f3d0; }
+    .route-card:nth-child(3) .route-icon { background: #fffbeb; border-color: #fde68a; }
+
+    .type-card, .def-card, .channel, .msg-card, details {
+      border: 2px solid #d8f1ff;
+      border-radius: 22px;
+      background: rgba(255,255,255,.95);
+    }
+    .type-card:hover, .def-card:hover, .channel:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(14,165,233,.12); }
+    .chip { border: 1px solid #bae6fd; background: #f0f9ff; border-radius: 999px; padding: 5px 11px; }
+    .chip.hot { border-color: #fecdd3; background: #fff1f2; }
+    .step-list li {
+      border: 2px solid #e0f2fe;
+      border-radius: 22px;
+      background: rgba(255,255,255,.96);
+      box-shadow: 0 9px 22px rgba(14,116,144,.07);
+    }
+    .step-list li::before {
+      background: linear-gradient(135deg, #38bdf8, #0369a1);
+      box-shadow: 0 6px 14px rgba(2,132,199,.25);
+    }
+    .warn-box, .ok-box, .notice, .msg-notice { border-radius: 20px; }
+    details { box-shadow: 0 10px 24px rgba(14,116,144,.07); }
+    summary { list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "＋"; float: right; color: #0284c7; font-weight: 900; }
+    details[open] summary::after { content: "－"; }
+    .field input, .field select, .field textarea {
+      border: 2px solid #dbeafe;
+      border-radius: 17px;
+      background: #f8fdff;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 4px rgba(56,189,248,.16);
+    }
+    .upload-label { border: 2px dashed #7dd3fc; border-radius: 17px; background: #f0f9ff; }
+    .msg-card { box-shadow: 0 10px 26px rgba(14,116,144,.08); }
+    .reply-box { border-radius: 18px; }
+    .route-overlay { background: linear-gradient(180deg, #e0f2fe 0%, #f8fdff 42%, #ffffff 100%); }
+    .route-top { background: rgba(240,249,255,.92); border-bottom: 2px dashed #bae6fd; }
+    .route-hero { border: 2px solid rgba(255,255,255,.55); border-radius: 30px; box-shadow: 0 18px 42px rgba(2,132,199,.22); }
+    .footer { color: #4b7188; }
+    .footer .bar-name { box-shadow: none; }
+
+    .float-decor { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .float-decor svg, .float-decor img { position: absolute; opacity: .42; filter: drop-shadow(0 12px 16px rgba(14,165,233,.18)); animation: floaty 7s ease-in-out infinite; }
+    .core-sticker { position: absolute; right: 18px; bottom: 12px; width: 78px; opacity: .92; transform: rotate(-8deg); filter: drop-shadow(0 10px 14px rgba(225,29,72,.12)); }
+    @media (max-width: 760px) { .core-sticker { width: 54px; right: 10px; bottom: 8px; opacity: .72; } }
+    .fd-1 { top: 16%; left: 1.2%; width: 58px; }
+    .fd-2 { top: 43%; right: 1.4%; width: 52px; animation-delay: 1s; }
+    .fd-3 { bottom: 10%; left: 2.2%; width: 76px; animation-delay: 1.8s; }
+    .fd-4 { bottom: 24%; right: 2.4%; width: 56px; animation-delay: .5s; }
+    @media (max-width: 760px) {
+      .float-decor .fd-2, .float-decor .fd-4 { display: none; }
+      .float-decor .fd-1 { width: 42px; opacity: .28; }
+      .float-decor .fd-3 { width: 54px; opacity: .25; }
+      .hero-sticker { width: 44px; height: 44px; }
+      .hs-2 { right: 76px; bottom: 16px; width: 36px; }
+      .hs-3 { left: 16px; bottom: 14px; width: 52px; }
+      .hero-card { border-radius: 30px; }
+      .card, .route-card { border-radius: 24px; }
+    }
+    /* ===== 韩系可爱贴纸风 v2：只提取参考图的配色、圆角、波点与贴纸感 ===== */
+    :root {
+      --sky-50: #f2fbfd;
+      --sky-100: #e3f7f8;
+      --sky-200: #c4eef0;
+      --sky-300: #93d9d9;
+      --sky-400: #6fc9ca;
+      --sky-500: #43b7b9;
+      --sky-600: #168f96;
+      --sky-700: #0f6f78;
+      --deep: #315f68;
+      --pink: #e99ab8;
+      --pink-2: #f4b8cf;
+      --pink-bg: #fff1f7;
+      --yellow: #f4f9a8;
+      --mint: #cde8b5;
+      --mint-bg: #f1f9e8;
+      --red: #d85f8b;
+      --red-bg: #fff1f7;
+      --green: #6fa85a;
+      --green-bg: #f1f9e8;
+      --text: #4f626b;
+      --muted: #7a8b93;
+      --card: rgba(255,255,255,.95);
+      --shadow: 0 16px 38px rgba(83,174,181,.16);
+    }
+    body {
+      color: var(--text);
+      background-color: #f4fbfb;
+      background-image:
+        radial-gradient(circle at 10% 6%, rgba(147,217,217,.42), transparent 28%),
+        radial-gradient(circle at 92% 10%, rgba(233,154,184,.28), transparent 26%),
+        radial-gradient(rgba(147,217,217,.30) 1.35px, transparent 1.35px),
+        linear-gradient(180deg, #eaf9f9 0%, #fbfefe 48%, #ffffff 100%);
+      background-size: auto, auto, 24px 24px, 100% 100%;
+      letter-spacing: .01em;
+    }
+    .svg-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+    a { color: var(--sky-700); }
+
+    .topnav {
+      background: rgba(255,255,255,.80);
+      border-bottom: 2px dashed #b9e7e8;
+      border-radius: 0 0 30px 30px;
+      box-shadow: 0 10px 28px rgba(67,183,185,.10);
+    }
+    .brand { color: var(--sky-700); font-weight: 1000; letter-spacing: .02em; }
+    .brand-mark {
+      border: 3px solid #fff;
+      border-radius: 17px;
+      background: linear-gradient(135deg, #93d9d9, #43b7b9);
+      box-shadow: 0 7px 0 #c4eef0, 0 12px 22px rgba(22,143,150,.18);
+    }
+    .nav-links a {
+      color: #4b7d84;
+      font-weight: 900;
+      border: 1.5px solid transparent;
+    }
+    .nav-links a:hover { background: #fff1f7; border-color: #f4b8cf; color: #d85f8b; transform: translateY(-1px); }
+
+    .hero { padding-top: 28px; }
+    .hero-card {
+      border: 3px solid #fff;
+      border-radius: 42px;
+      background:
+        radial-gradient(circle at 88% 13%, rgba(244,249,168,.88), transparent 20%),
+        radial-gradient(circle at 7% 88%, rgba(205,232,181,.78), transparent 24%),
+        radial-gradient(circle at 72% 90%, rgba(233,154,184,.42), transparent 24%),
+        linear-gradient(135deg, #93d9d9 0%, #6fc9ca 48%, #43b7b9 100%);
+      box-shadow: 0 22px 0 rgba(196,238,240,.55), 0 32px 64px rgba(22,143,150,.22);
+    }
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 2px dashed rgba(255,255,255,.58);
+      border-radius: 31px;
+      pointer-events: none;
+    }
+    .hero-card::after {
+      content: "AIJING";
+      right: -8px;
+      bottom: -26px;
+      font-size: 88px;
+      font-weight: 1000;
+      color: rgba(255,255,255,.16);
+      letter-spacing: -4px;
+    }
+    .hero-kicker {
+      background: rgba(255,255,255,.28);
+      border: 2px solid rgba(255,255,255,.56);
+      border-radius: 999px;
+      box-shadow: 0 6px 0 rgba(255,255,255,.18);
+      font-weight: 900;
+    }
+    .hero h1 { font-weight: 1000; text-shadow: 0 4px 0 rgba(22,143,150,.18); }
+    .hero p { color: rgba(255,255,255,.94); font-weight: 600; }
+    .btn {
+      border: 2px solid rgba(255,255,255,.72);
+      border-radius: 999px;
+      font-weight: 900;
+      box-shadow: 0 7px 0 rgba(31,103,110,.14);
+      transition: transform .16s ease, box-shadow .16s ease;
+    }
+    .btn:hover { transform: translateY(-2px) rotate(-.4deg); box-shadow: 0 9px 0 rgba(31,103,110,.12); }
+    .btn-white { background: #fff; color: #168f96; }
+    .btn-primary { background: linear-gradient(135deg, #93d9d9, #43b7b9); color: #fff; }
+    .btn-pink { background: linear-gradient(135deg, #f4b8cf, #e99ab8); color: #fff; }
+    .btn-dark { background: #6b7c84; color: #fff; }
+    .btn-light { background: #e3f7f8; color: #0f6f78; }
+
+    .hero-sticker {
+      position: absolute;
+      z-index: 2;
+      width: 58px;
+      height: 58px;
+      filter: drop-shadow(0 10px 12px rgba(22,143,150,.22));
+      animation: floaty 5.5s ease-in-out infinite;
+    }
+    .hs-1 { top: 18px; right: 28px; width: 64px; transform: rotate(12deg); }
+    .hs-2 { bottom: 22px; right: 118px; width: 48px; animation-delay: .8s; }
+    .hs-3 { bottom: 18px; left: 28px; width: 72px; animation-delay: 1.4s; }
+
+    .core-banner {
+      position: relative;
+      border: 2.5px solid #f4b8cf;
+      border-radius: 32px;
+      background:
+        radial-gradient(circle at 96% 8%, rgba(244,249,168,.72), transparent 22%),
+        linear-gradient(135deg, #fff1f7, #fffaf0);
+      box-shadow: 0 14px 0 #fde2ec, 0 22px 42px rgba(233,154,184,.16);
+      overflow: hidden;
+    }
+    .core-banner > * { position: relative; z-index: 1; }
+    .core-banner p, .core-banner .muted { color: #9f1239; }
+    .core-banner .muted { color: #be123c; }
+    .core-banner b { color: #9f1239; }
+    .rational-note {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border: 1.5px dashed #7dd3fc;
+      border-radius: 18px;
+      background: rgba(240,249,255,.96);
+      color: #075985;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.65;
+    }
+    .rational-note b { color: #0369a1; }
+    .core-banner::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 2px dashed rgba(233,154,184,.38);
+      border-radius: 24px;
+      pointer-events: none;
+    }
+    .core-banner::after {
+      content: "!";
+      right: 20px;
+      top: -30px;
+      font-size: 132px;
+      color: rgba(233,154,184,.16);
+    }
+    .bar-name {
+      background: #fff;
+      border: 2px solid #f4b8cf;
+      border-radius: 999px;
+      color: #d85f8b;
+      box-shadow: 0 5px 0 #fde2ec;
+      font-weight: 900;
+    }
+    .core-sticker {
+      position: absolute;
+      right: 20px;
+      bottom: 12px;
+      z-index: 0;
+      width: 96px;
+      height: auto;
+      opacity: .95;
+      transform: rotate(-8deg);
+      filter: drop-shadow(0 10px 14px rgba(225,93,131,.14));
+    }
+
+    .section-head .eyebrow {
+      background: #fff1f7;
+      border: 1.5px solid #f4b8cf;
+      border-radius: 999px;
+      color: #d85f8b;
+      font-weight: 900;
+    }
+    .section-head h2 {
+      color: #315f68;
+      border-bottom: 5px dotted #93d9d9;
+      border-radius: 999px;
+      font-weight: 1000;
+    }
+    .card {
+      background: rgba(255,255,255,.95);
+      border: 2.5px solid #c4eef0;
+      border-radius: 30px;
+      box-shadow: 0 12px 0 rgba(196,238,240,.45), 0 22px 46px rgba(67,183,185,.12);
+      backdrop-filter: blur(10px);
+    }
+    .card h3 { color: #315f68; font-weight: 1000; }
+    .card h3::before {
+      content: "";
+      width: 12px;
+      height: 12px;
+      flex: none;
+      border-radius: 50%;
+      background: #e99ab8;
+      box-shadow: 0 0 0 5px #fff1f7;
+    }
+
+    .route-card {
+      position: relative;
+      border: 2.5px solid #c4eef0;
+      border-radius: 34px;
+      background: linear-gradient(180deg, #ffffff 0%, #f2fbfb 100%);
+      box-shadow: 0 12px 0 rgba(196,238,240,.50), 0 22px 42px rgba(67,183,185,.12);
+      overflow: hidden;
+      padding-top: 27px;
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+    .route-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 11px;
+      background: repeating-linear-gradient(90deg, #93d9d9 0 18px, #f4b8cf 18px 36px, #cde8b5 36px 54px, #f4f9a8 54px 72px);
+    }
+    .route-card::after {
+      content: "";
+      position: absolute;
+      right: -36px;
+      bottom: -36px;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(147,217,217,.34), transparent 70%);
+    }
+    .route-card:hover { transform: translateY(-7px) rotate(-.5deg); border-color: #93d9d9; box-shadow: 0 16px 0 rgba(196,238,240,.42), 0 28px 52px rgba(67,183,185,.20); }
+    .route-icon {
+      width: 70px;
+      height: 70px;
+      margin-top: 2px;
+      border: 2.5px solid #fff;
+      border-radius: 24px;
+      background: #e3f7f8;
+      box-shadow: 0 7px 0 #c4eef0, 0 12px 22px rgba(67,183,185,.16);
+    }
+    .route-icon svg { width: 42px; height: 42px; }
+    .route-card:nth-child(2) .route-icon { background: #f1f9e8; box-shadow: 0 7px 0 #dcefc8, 0 12px 22px rgba(111,168,90,.14); }
+    .route-card:nth-child(3) .route-icon { background: #fff8d6; box-shadow: 0 7px 0 #f0e8a8, 0 12px 22px rgba(190,160,40,.14); }
+    .route-card h3 { color: #315f68; font-weight: 1000; }
+
+    .type-card, .def-card, .channel, .msg-card, details {
+      border: 2px solid #d7f2f3;
+      border-radius: 24px;
+      background: #fff;
+      box-shadow: 0 8px 0 rgba(227,247,248,.82);
+    }
+    .type-card:hover, .def-card:hover, .channel:hover { transform: translateY(-3px) rotate(-.25deg); box-shadow: 0 11px 0 rgba(227,247,248,.72), 0 16px 30px rgba(67,183,185,.12); }
+    .chip { border: 1.5px solid #c4eef0; background: #f2fbfb; color: #315f68; border-radius: 999px; font-weight: 900; }
+    .chip.hot { border-color: #f4b8cf; background: #fff1f7; color: #d85f8b; }
+    .flow-item {
+      border: 2px dashed #c4eef0;
+      border-radius: 24px;
+      background: #fff;
+      box-shadow: 0 8px 0 #eaf9f9;
+      padding: 16px 14px;
+    }
+    .flow-item .big {
+      display: grid;
+      place-items: center;
+      width: 66px;
+      height: 66px;
+      margin: 0 auto 9px;
+      border: 2.5px solid #fff;
+      border-radius: 22px;
+      background: #e3f7f8;
+      box-shadow: 0 6px 0 #c4eef0, 0 10px 18px rgba(67,183,185,.14);
+    }
+    .flow-item .big svg { width: 42px; height: 42px; }
+    .flow-item:nth-child(2) .big { background: #fff1f7; box-shadow: 0 6px 0 #fde2ec, 0 10px 18px rgba(233,154,184,.14); }
+    .flow-item:nth-child(3) .big { background: #f1f9e8; box-shadow: 0 6px 0 #dcefc8, 0 10px 18px rgba(111,168,90,.14); }
+    .flow-item b { color: #315f68; font-weight: 1000; }
+    .step-list li { border: 2px solid #d7f2f3; border-radius: 24px; background: #fff; box-shadow: 0 8px 0 #eaf9f9; }
+    .step-list li::before { background: linear-gradient(135deg, #93d9d9, #43b7b9); color: #fff; box-shadow: 0 5px 0 #c4eef0; }
+    .warn-box { background: #fff1f7; border: 2px dashed #f4b8cf; color: #9f3d63; border-radius: 22px; }
+    .ok-box { background: #f1f9e8; border: 2px dashed #b7d99a; color: #4f7a35; border-radius: 22px; }
+    .notice { background: #fffbe6; border: 2px dashed #e8df8a; color: #7a6a24; border-radius: 22px; }
+    .field input, .field select, .field textarea { border: 2px solid #c4eef0; border-radius: 18px; background: #fbfeff; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: #6fc9ca; box-shadow: 0 0 0 4px rgba(147,217,217,.25); }
+    .upload-label { border: 2px dashed #93d9d9; border-radius: 18px; background: #f2fbfb; }
+    .msg-card { box-shadow: 0 8px 0 rgba(227,247,248,.82), 0 14px 30px rgba(67,183,185,.10); }
+    .reply-box { border-radius: 18px; }
+    details { box-shadow: 0 8px 0 rgba(227,247,248,.72); }
+    summary { list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "＋"; float: right; color: #168f96; font-weight: 1000; }
+    details[open] summary::after { content: "－"; }
+
+    .route-overlay { background: linear-gradient(180deg, #e3f7f8 0%, #fbfefe 45%, #ffffff 100%); }
+    .route-top { background: rgba(255,255,255,.92); border-bottom: 2px dashed #b9e7e8; }
+    .route-top::after {
+      content: "● ● ●";
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #f4b8cf;
+      font-size: 9px;
+      letter-spacing: 4px;
+    }
+    .route-top h2 { color: #315f68; font-weight: 1000; }
+    .icon-btn { border: 2px solid #c4eef0; background: #fff; color: #168f96; box-shadow: 0 5px 0 #c4eef0; }
+    .route-hero {
+      border: 3px solid #fff;
+      border-radius: 32px;
+      background: linear-gradient(135deg, #93d9d9, #43b7b9);
+      box-shadow: 0 16px 0 rgba(196,238,240,.50), 0 24px 48px rgba(22,143,150,.20);
+    }
+    .route-hero.green { background: linear-gradient(135deg, #cde8b5, #9fd38a); color: #315f68; box-shadow: 0 16px 0 rgba(220,239,200,.72), 0 24px 48px rgba(111,168,90,.18); }
+    .route-hero.orange { background: linear-gradient(135deg, #f4f9a8, #f0d98c); color: #6b6530; box-shadow: 0 16px 0 rgba(240,232,168,.72), 0 24px 48px rgba(190,160,40,.16); }
+    .route-hero p { color: rgba(255,255,255,.94); font-weight: 600; }
+    .route-hero.green p, .route-hero.orange p { color: rgba(49,95,104,.82); }
+
+    .float-decor { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .float-decor svg {
+      position: absolute;
+      width: 64px;
+      height: 64px;
+      opacity: .34;
+      filter: drop-shadow(0 10px 12px rgba(67,183,185,.18));
+      animation: floaty 7s ease-in-out infinite;
+    }
+    .fd-1 { top: 18%; left: -24px; width: 58px; }
+    .fd-2 { top: 44%; right: -22px; width: 52px; animation-delay: 1s; }
+    .fd-3 { bottom: 12%; left: -30px; width: 76px; animation-delay: 1.8s; }
+    .fd-4 { bottom: 26%; right: -26px; width: 56px; animation-delay: .5s; }
+    @media (max-width: 900px) { .float-decor { display: none; } }
+    .footer { color: #6f858c; }
+    .footer .bar-name { background: #fff; border: 2px solid #c4eef0; color: #4b7d84; box-shadow: none; }
+
+    @media (max-width: 760px) {
+      .hero-card { border-radius: 32px; box-shadow: 0 16px 0 rgba(196,238,240,.48), 0 24px 48px rgba(22,143,150,.20); }
+      .hero-card::after { font-size: 64px; }
+      .hero-sticker { width: 44px; height: 44px; }
+      .hs-2 { right: 76px; bottom: 16px; width: 36px; }
+      .hs-3 { left: 16px; bottom: 14px; width: 52px; }
+      .core-sticker { width: 58px; right: 10px; bottom: 8px; opacity: .72; }
+      .float-decor { display: none; }
+      .route-top::after { display: none; }
+      .card, .route-card { border-radius: 25px; }
+    }
+    /* ===== 同担访问密码页：参考暖金大字排版 + 天蓝韩系贴纸风 ===== */
+    .access-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      display: grid;
+      place-items: center;
+      padding: 24px 18px;
+      overflow-y: auto;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(147,217,217,.38), transparent 27%),
+        radial-gradient(circle at 88% 12%, rgba(233,154,184,.28), transparent 25%),
+        radial-gradient(rgba(201,164,92,.20) 1.35px, transparent 1.35px),
+        linear-gradient(180deg, #fbf3df 0%, #fdfaf2 50%, #f1fbfb 100%);
+      background-size: auto, auto, 24px 24px, 100% 100%;
+      transition: opacity .25s ease, visibility .25s ease;
+    }
+    .access-gate.unlocked { opacity: 0; visibility: hidden; pointer-events: none; }
+    .gate-card {
+      position: relative;
+      width: min(430px, 100%);
+      padding: 34px 26px 24px;
+      text-align: center;
+      border: 3px solid #ffffff;
+      border-radius: 40px;
+      background: rgba(255,255,255,.92);
+      box-shadow: 0 22px 0 rgba(196,238,240,.52), 0 32px 70px rgba(120,105,60,.18);
+      backdrop-filter: blur(12px);
+    }
+    .gate-card::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 2px dashed rgba(147,217,217,.72);
+      border-radius: 30px;
+      pointer-events: none;
+    }
+    .gate-badge {
+      position: relative;
+      z-index: 1;
+      width: 66px;
+      height: 66px;
+      margin: 0 auto 12px;
+      display: grid;
+      place-items: center;
+      border: 3px solid #fff;
+      border-radius: 23px;
+      background: linear-gradient(135deg, #93d9d9, #43b7b9);
+      box-shadow: 0 8px 0 #c4eef0, 0 14px 24px rgba(22,143,150,.20);
+    }
+    .gate-badge svg { width: 36px; height: 36px; }
+    .gate-kicker {
+      position: relative;
+      z-index: 1;
+      color: #168f96;
+      font-size: 12px;
+      font-weight: 1000;
+      letter-spacing: .28em;
+    }
+    .gate-title {
+      position: relative;
+      z-index: 1;
+      margin: 8px 0 2px;
+      color: #c4a052;
+      font-size: clamp(62px, 19vw, 88px);
+      line-height: .95;
+      font-weight: 1000;
+      letter-spacing: -.055em;
+      text-shadow: 0 5px 0 rgba(196,160,82,.16);
+    }
+    .gate-subtitle {
+      position: relative;
+      z-index: 1;
+      margin-top: 8px;
+      color: #7d6b45;
+      font-size: clamp(20px, 6vw, 28px);
+      font-weight: 900;
+      letter-spacing: .42em;
+      text-indent: .42em;
+    }
+    .gate-tagline {
+      position: relative;
+      z-index: 1;
+      margin: 12px 0 20px;
+      color: #8a9a9e;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .08em;
+    }
+    .gate-form { position: relative; z-index: 1; display: grid; gap: 10px; text-align: left; }
+    .gate-form label { color: #315f68; font-size: 13px; font-weight: 900; }
+    .gate-form input {
+      width: 100%;
+      height: 54px;
+      border: 2px solid #e7d8b4;
+      border-radius: 19px;
+      outline: none;
+      background: #fbf6e9;
+      color: #315f68;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: .55em;
+      text-indent: .55em;
+      text-align: center;
+      transition: border-color .2s, box-shadow .2s, background .2s;
+    }
+    .gate-form input:focus {
+      border-color: #6fc9ca;
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(147,217,217,.24);
+    }
+    .gate-btn {
+      width: 100%;
+      height: 52px;
+      border: 2px solid rgba(255,255,255,.75);
+      border-radius: 999px;
+      background: linear-gradient(135deg, #93d9d9, #43b7b9);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 1000;
+      letter-spacing: .12em;
+      cursor: pointer;
+      box-shadow: 0 7px 0 rgba(22,143,150,.18), 0 14px 26px rgba(22,143,150,.20);
+      transition: transform .16s ease, box-shadow .16s ease;
+    }
+    .gate-btn:hover { transform: translateY(-2px); box-shadow: 0 9px 0 rgba(22,143,150,.16), 0 18px 30px rgba(22,143,150,.22); }
+    .gate-btn:active { transform: translateY(2px); box-shadow: 0 4px 0 rgba(22,143,150,.18); }
+    .gate-error {
+      margin: 0;
+      min-height: 18px;
+      color: #d85f8b;
+      font-size: 13px;
+      font-weight: 900;
+      text-align: center;
+    }
+    .gate-note {
+      position: relative;
+      z-index: 1;
+      margin: 16px 0 0;
+      color: #9aa8ab;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    .gate-sticker {
+      position: absolute;
+      z-index: 0;
+      width: 64px;
+      height: 64px;
+      opacity: .72;
+      filter: drop-shadow(0 12px 14px rgba(120,105,60,.16));
+      animation: floaty 6s ease-in-out infinite;
+    }
+    .gate-sticker-1 { top: 8%; left: 8%; width: 70px; transform: rotate(-12deg); }
+    .gate-sticker-2 { top: 16%; right: 9%; width: 54px; animation-delay: .8s; }
+    .gate-sticker-3 { bottom: 9%; left: 10%; width: 82px; animation-delay: 1.5s; }
+    .access-gate.shake .gate-card { animation: gateShake .42s ease; }
+    @keyframes gateShake {
+      0%,100% { transform: translateX(0); }
+      20% { transform: translateX(-9px) rotate(-.4deg); }
+      40% { transform: translateX(8px) rotate(.4deg); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(4px); }
+    }
+    @media (max-width: 560px) {
+      .access-gate { padding: 16px 14px; }
+      .gate-card { padding: 28px 18px 20px; border-radius: 34px; }
+      .gate-card::before { inset: 8px; border-radius: 26px; }
+      .gate-sticker-1 { width: 48px; top: 5%; left: 4%; opacity: .55; }
+      .gate-sticker-2 { width: 40px; top: 8%; right: 5%; opacity: .55; }
+      .gate-sticker-3 { width: 58px; bottom: 5%; left: 5%; opacity: .45; }
+      .gate-title { font-size: 64px; }
+      .gate-subtitle { letter-spacing: .32em; text-indent: .32em; }
+    }
+  </style>
+</head>
+<body>
+  <svg class="svg-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="i-phone" viewBox="0 0 64 64">
+      <rect x="17" y="5" width="30" height="54" rx="9" fill="#93d9d9"/>
+      <rect x="22" y="14" width="20" height="29" rx="3" fill="#ffffff"/>
+      <rect x="28" y="9" width="8" height="2.5" rx="1.25" fill="#7c8b91"/>
+      <circle cx="32" cy="50" r="3" fill="#f4f9a8"/>
+      <circle cx="39" cy="11" r="2.2" fill="#f4f9a8"/>
+    </symbol>
+    <symbol id="i-chat" viewBox="0 0 64 64">
+      <path d="M12 12h40a8 8 0 0 1 8 8v18a8 8 0 0 1-8 8H29L17 55l3-9h-8a8 8 0 0 1-8-8V20a8 8 0 0 1 8-8z" fill="#e99ab8"/>
+      <circle cx="24" cy="29" r="3.4" fill="#fff"/>
+      <circle cx="32" cy="29" r="3.4" fill="#fff"/>
+      <circle cx="40" cy="29" r="3.4" fill="#fff"/>
+    </symbol>
+    <symbol id="i-id" viewBox="0 0 64 64">
+      <rect x="6" y="14" width="52" height="38" rx="8" fill="#93d9d9"/>
+      <rect x="6" y="14" width="52" height="11" rx="8" fill="#73c9ca"/>
+      <rect x="12" y="29" width="40" height="17" rx="4" fill="#fff"/>
+      <circle cx="21" cy="37.5" r="4.2" fill="#c9d3d6"/>
+      <rect x="29" y="33.5" width="18" height="2.4" rx="1.2" fill="#c9d3d6"/>
+      <rect x="29" y="39.5" width="13" height="2.4" rx="1.2" fill="#c9d3d6"/>
+      <path d="M15 18.5l1.7 3.4 3.8.6-2.7 2.7.6 3.8-3.4-1.8-3.4 1.8.6-3.8-2.7-2.7 3.8-.6z" fill="#f4f9a8"/>
+    </symbol>
+    <symbol id="i-clover" viewBox="0 0 64 64">
+      <path d="M32 42c0 9-5 14-10 17" fill="none" stroke="#cde8b5" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="24" cy="24" r="10" fill="#cde8b5"/>
+      <circle cx="40" cy="24" r="10" fill="#cde8b5"/>
+      <circle cx="24" cy="40" r="10" fill="#cde8b5"/>
+      <circle cx="40" cy="40" r="10" fill="#cde8b5"/>
+      <circle cx="21" cy="21" r="1.5" fill="#fff"/><circle cx="27" cy="25" r="1.5" fill="#fff"/>
+      <circle cx="37" cy="21" r="1.5" fill="#fff"/><circle cx="43" cy="25" r="1.5" fill="#fff"/>
+      <circle cx="21" cy="39" r="1.5" fill="#fff"/><circle cx="27" cy="43" r="1.5" fill="#fff"/>
+      <circle cx="37" cy="39" r="1.5" fill="#fff"/><circle cx="43" cy="43" r="1.5" fill="#fff"/>
+    </symbol>
+    <symbol id="i-wings" viewBox="0 0 64 64">
+      <path d="M30 31C23 17 8 19 8 31c0 10 10 15 17 9-3 8 6 11 10 3 2-4 1-8-5-12z" fill="#93d9d9"/>
+      <path d="M34 31c7-14 22-12 22 0 0 10-10 15-17 9 3 8-6 11-10 3-2-4-1-8 5-12z" fill="#93d9d9"/>
+      <path d="M17 31c4 2 8 2 12-1M47 31c-4 2-8 2-12-1" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-strawberry" viewBox="0 0 64 64">
+      <path d="M32 18C20 18 14 28 16 39c2 12 12 19 16 19s14-7 16-19c2-11-4-21-16-21z" fill="#e99ab8"/>
+      <path d="M19 20c4-8 9-4 13-1 4-3 9-7 13 1-5 0-9 2-13 5-4-3-8-5-13-5z" fill="#cde8b5"/>
+      <ellipse cx="26" cy="34" rx="1.6" ry="2.4" fill="#fff"/>
+      <ellipse cx="38" cy="34" rx="1.6" ry="2.4" fill="#fff"/>
+      <ellipse cx="32" cy="43" rx="1.6" ry="2.4" fill="#fff"/>
+      <ellipse cx="24" cy="44" rx="1.4" ry="2" fill="#fff"/>
+      <ellipse cx="40" cy="44" rx="1.4" ry="2" fill="#fff"/>
+    </symbol>
+    <symbol id="i-bandaid" viewBox="0 0 64 64">
+      <rect x="5" y="22" width="54" height="20" rx="10" fill="#cde8b5"/>
+      <rect x="25" y="25" width="14" height="14" rx="4" fill="#f4f9a8"/>
+      <path d="M32 28v8M28 32h8" stroke="#93d9d9" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="15" cy="29" r="2" fill="#fff"/><circle cx="19" cy="36" r="2" fill="#fff"/>
+      <circle cx="49" cy="29" r="2" fill="#fff"/><circle cx="45" cy="36" r="2" fill="#fff"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 64 64">
+      <path d="M32 7l6.8 15.2L55 24.4l-12 11.1 3.2 16.5L32 44l-14.2 8 3.2-16.5L9 24.4l16.2-2.2z" fill="#f4f9a8"/>
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 64 64">
+      <path d="M32 54S10 41 10 24c0-9 7-15 15-15 4 0 7 2 9 5 2-3 5-5 9-5 8 0 15 6 15 15 0 17-22 30-26 30z" fill="#e99ab8"/>
+    </symbol>
+    <symbol id="i-album" viewBox="0 0 64 64">
+      <rect x="10" y="8" width="44" height="48" rx="8" fill="#93d9d9"/>
+      <rect x="16" y="14" width="32" height="36" rx="5" fill="#ffffff"/>
+      <circle cx="32" cy="28" r="8.5" fill="#f4b8cf"/>
+      <path d="M32 34.5s-6.2-3.9-6.2-8.4c0-2.7 2.1-4.5 4.3-4.5 1 0 1.8.4 2.4 1.1.6-.7 1.4-1.1 2.4-1.1 2.2 0 4.3 1.8 4.3 4.5 0 4.5-7.2 8.4-7.2 8.4z" fill="#ffffff"/>
+      <rect x="22" y="42" width="20" height="3" rx="1.5" fill="#c4eef0"/>
+    </symbol>
+    <symbol id="i-special-card" viewBox="0 0 64 64">
+      <rect x="12" y="8" width="40" height="48" rx="8" fill="#e99ab8"/>
+      <rect x="17" y="14" width="30" height="36" rx="5" fill="#ffffff"/>
+      <circle cx="32" cy="28" r="7.5" fill="#93d9d9"/>
+      <path d="M32 18.5l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="#f4f9a8"/>
+      <rect x="23" y="39" width="18" height="3" rx="1.5" fill="#f4b8cf"/>
+      <rect x="26" y="45" width="12" height="2.5" rx="1.25" fill="#f4b8cf"/>
+    </symbol>
+    <symbol id="i-dice" viewBox="0 0 64 64">
+      <rect x="10" y="10" width="44" height="44" rx="12" fill="#cde8b5"/>
+      <rect x="13" y="13" width="38" height="38" rx="9" fill="none" stroke="#ffffff" stroke-width="3" opacity=".75"/>
+      <circle cx="23" cy="23" r="4" fill="#43b7b9"/>
+      <circle cx="41" cy="23" r="4" fill="#43b7b9"/>
+      <circle cx="32" cy="32" r="4" fill="#43b7b9"/>
+      <circle cx="23" cy="41" r="4" fill="#43b7b9"/>
+      <circle cx="41" cy="41" r="4" fill="#43b7b9"/>
+    </symbol>
+  </svg>
+  <div class="float-decor" aria-hidden="true">
+    <svg class="fd-1"><use href="#i-clover"/></svg>
+    <svg class="fd-2"><use href="#i-star"/></svg>
+    <svg class="fd-3"><use href="#i-wings"/></svg>
+    <svg class="fd-4"><use href="#i-bandaid"/></svg>
+  </div>
+
+  <div class="access-gate" id="accessGate" role="dialog" aria-modal="true" aria-labelledby="accessTitle">
+    <svg class="gate-sticker gate-sticker-1" aria-hidden="true"><use href="#i-strawberry"/></svg>
+    <svg class="gate-sticker gate-sticker-2" aria-hidden="true"><use href="#i-clover"/></svg>
+    <svg class="gate-sticker gate-sticker-3" aria-hidden="true"><use href="#i-wings"/></svg>
+    <div class="gate-card">
+      <div class="gate-badge" aria-hidden="true"><svg><use href="#i-heart"/></svg></div>
+      <div class="gate-kicker">AIJING · ZHONGSHU GUIDE</div>
+      <h1 class="gate-title" id="accessTitle">AIJING</h1>
+      <div class="gate-subtitle">中 输 指 南</div>
+      <p class="gate-tagline">同担专属 · 保姆级购买指引</p>
+      <form class="gate-form" id="accessForm" autocomplete="off">
+        <label for="accessPwd">访问密码</label>
+        <input id="accessPwd" type="password" inputmode="numeric" maxlength="4" placeholder="••••" aria-describedby="accessError" />
+        <button class="gate-btn" type="submit">进入指南</button>
+        <p class="gate-error" id="accessError" hidden>密码不正确，请重新输入</p>
+      </form>
+      <p class="gate-note">仅限盛艾敬同担交流使用 · 规则以大吧最新公告为准</p>
+    </div>
+  </div>
+
+  <nav class="topnav">
+    <div class="wrap">
+      <div class="brand"><span class="brand-mark">AI</span><span>AIJING 中输小课堂</span></div>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开导航菜单" aria-controls="navLinks" aria-expanded="false"><span></span></button>
+      <div class="nav-links" id="navLinks">
+        <a href="#routes">三种方式</a>
+        <a href="#album">专辑形式</a>
+        <a href="#benefit">特典买卡</a>
+        <a href="#cards">小卡类型</a>
+        <a href="#channel">购买渠道</a>
+        <a href="#faq">FAQ</a>
+        <a href="#community">同担交流</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-card">
+        <svg class="hero-sticker hs-1" aria-hidden="true"><use href="#i-strawberry"/></svg>
+        <svg class="hero-sticker hs-2" aria-hidden="true"><use href="#i-clover"/></svg>
+        <svg class="hero-sticker hs-3" aria-hidden="true"><use href="#i-wings"/></svg>
+        <span class="hero-kicker">盛艾敬首次中输 · 同担保姆级指引</span>
+        <h1>每一笔支持，<br>都是对 Aijing 的喝彩</h1>
+        <p>Dance is life or dance to die</p>
+        <div class="hero-actions">
+          <a class="btn btn-white" href="#routes">先选购买方式</a>
+        </div>
+      </div>
+
+      <div class="core-banner">
+        <h2>本次最重要的一条红线</h2>
+        <p>认准盛艾敬大吧微博发布的<b>专属预售链接</b>下单，才更便于计入盛艾敬个人中输。</p>
+        <a class="bar-name" href="https://weibo.com/u/6567243885" target="_blank" rel="noopener noreferrer">@盛艾敬AIJING__ArtJewelry（点击进入大吧主页）</a>
+        <div class="do-dont">
+          <div class="do"><b>可以：</b>从大吧置顶/公告链接进入，保留订单截图和订单号。</div>
+          <div class="dont"><b>不要：</b>队友吧链接、陌生散代、黄牛私单、来源不明的车。</div>
+        </div>
+        <p class="muted">最终统计口径、截止时间、特典规则和平台链接，以盛艾敬大吧最新公告为准。</p>
+        <div class="rational-note"><b>理性消费提示：</b>购买完全自愿，请量力而行，不要透支生活费，不鼓励攀比、冲量或盲目追加。</div>
+        <svg class="core-sticker" aria-hidden="true"><use href="#i-bandaid"/></svg>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 什么是中输 -->
+    <section id="what">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">LESSON 01</div>
+          <h2>先搞懂：什么是中输？</h2>
+          <p>中输也叫“中暑”，是中国粉丝通过正规渠道购买专辑后，计入官方榜单的销量数据。</p>
+        </div>
+        <div class="definition-grid">
+          <div class="def-card"><div class="num">1</div><b>团中输</b><p>整个团体的中国粉丝购买量，计入团体总销量。</p></div>
+          <div class="def-card"><div class="num">2</div><b>个人中输</b><p>通过指定单链购买，计入某个成员的个人中输。</p></div>
+          <div class="def-card"><div class="num">3</div><b>为什么重要</b><p>国内粉丝购买力是盛艾敬争取资源、展现商业价值的底气；这是她首次中输，亮眼销量能帮她稳稳打响第一炮。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 三种购买方式 -->
+    <section id="routes">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">STEP 01</div>
+          <h2>先选一种购买方式</h2>
+          <p>不用一开始就懂所有术语。先判断你是想自己买、跟车买，还是组织大家一起买。</p>
+        </div>
+
+        <div class="route-grid">
+          <button class="route-card" data-route="direct" type="button">
+            <span class="route-icon"><svg aria-hidden="true"><use href="#i-phone"/></svg></span>
+            <h3>个人直买</h3>
+            <p>适合第一次买、不想和别人对接、想自己掌控订单的同担。</p>
+            <span class="route-tag">查看分步指引 →</span>
+          </button>
+          <button class="route-card" data-route="group" type="button">
+            <span class="route-icon"><svg aria-hidden="true"><use href="#i-chat"/></svg></span>
+            <h3>拼车购买</h3>
+            <p>适合想稳拿盛艾敬车位、平台特典卡，同时平摊国际运费的同担。</p>
+            <span class="route-tag">查看拼车流程 →</span>
+          </button>
+          <button class="route-card" data-route="host" type="button">
+            <span class="route-icon"><svg aria-hidden="true"><use href="#i-id"/></svg></span>
+            <h3>自己开车</h3>
+            <p>适合想组织同担、统一凑套、自己把控车位和规则的车主。</p>
+            <span class="route-tag">查看开车流程 →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 专辑形式 -->
+    <section id="album">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">LESSON 02</div>
+          <h2>专辑形式科普</h2>
+          <p>专辑版本名称和实物配置最终由公司决定；下面是大众常见分类，等大吧出详细解释后以公告为准。</p>
+        </div>
+
+        <div class="card">
+          <h3>按内容体量划分</h3>
+          <div class="album-type">
+            <div class="type-card"><h4>迷你专辑 / Mini专 / EP</h4><p>通常含 3–6 首歌曲，常见于团体回归过渡专辑。</p></div>
+            <div class="type-card"><h4>正规专辑</h4><p>内容更完整，歌曲数量通常 10 首以上，是团体回归概念的核心作品。</p></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>按配置划分</h3>
+          <div class="album-type">
+            <div class="type-card"><h4>裸专</h4><p>只含官方固定配置，单价最低。注意：裸专也会有公司配的随机小卡，这和平台小卡不是一回事。</p></div>
+            <div class="type-card"><h4>团封 / 单封</h4><p>封面是盛艾敬单人造型的叫单封；封面是团体合照的叫团封。</p></div>
+            <div class="type-card"><h4>PB</h4><p>即 Photobook，专辑内页以写真集为主，通常配置更丰富。</p></div>
+            <div class="type-card"><h4>电子专</h4><p>具体按公司公告为准，通常只能扫码听歌，加其他制品和一张小卡。</p></div>
+            <div class="type-card"><h4>KIT</h4><p>带正方形实体 NFC 播放器，需要下载 App；这个版本以实际情况为准。</p></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>一键毕业是什么？</h3>
+          <p><b>小毕业：</b>通常指一次性买齐本次回归的主要版本，例如全部 PB 版本。</p>
+          <p><b>大毕业：</b>通常指买齐全部 PB、单封、限定版等更多版本。</p>
+          <div class="warn-box">注意：“一键毕业”只是套餐叫法，不等于自动包含所有特典卡。特典是否齐全，要看商品详情、平台规则和大吧公告。</div>
+        </div>
+
+        <div class="card">
+          <h3>运回 / 拆卡 / 不运回</h3>
+          <div class="grid-3">
+            <div class="type-card"><h4>运回专</h4><p>专辑完整寄到手上，写真、CD、小卡等实物都能拿到，运费通常更高。</p></div>
+            <div class="type-card"><h4>拆卡专</h4><p>专辑在海外拆开，只把小卡、特典等寄回，本体可能不寄回，运费更低。</p></div>
+            <div class="type-card"><h4>不运回专</h4><p>主要用于冲销量，实物不寄回，成本最低，适合预算有限、不需要实体收藏的同担。</p></div>
+          </div>
+          <div class="ok-box">只要来自大吧合作预售链接，通常都计入销量；本次是否计入个人中输，以大吧公告为准。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 特典与买卡 -->
+    <section id="benefit">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">LESSON 03</div>
+          <h2>特典、买卡机制与凑套</h2>
+          <p>先分清“封面是谁”“固配小卡是谁”“平台特典是谁”，这三件事不是一回事。</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card mechanism">
+            <h3>平台特典</h3>
+            <p>裸专 + 各平台的独家小卡或其他制品。例如平台专属卡、预售礼、周边等。</p>
+          </div>
+          <div class="card mechanism pink">
+            <h3>大吧特典</h3>
+            <p>大吧为了刺激销量制作的、随专辑捆绑售卖的制品，例如自制小卡、立牌、明信片等。</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>三种买卡机制</h3>
+          <div class="flow">
+            <div class="flow-item"><div class="big"><svg aria-hidden="true"><use href="#i-album"/></svg></div><b>单封指定</b><span>可直接购买封面为盛艾敬的专辑；但专辑固配小卡和平台特典不一定是盛艾敬。</span></div>
+            <div class="flow-item"><div class="big"><svg aria-hidden="true"><use href="#i-special-card"/></svg></div><b>特典指定</b><span>可直接购买平台特典为盛艾敬的专辑；但封面和专辑固配小卡不一定是盛艾敬。</span></div>
+            <div class="flow-item"><div class="big"><svg aria-hidden="true"><use href="#i-dice"/></svg></div><b>随机</b><span>相当于买盲盒，发到谁算谁；平台特典和专辑随机卡都可能抽到队友。</span></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card mechanism yellow">
+            <h3>【1+1】是什么？</h3>
+            <p>大吧和平台谈判后的捆绑促销。通常指买两张平台专辑，送 1 张盛艾敬小卡 + 1 张随机队友小卡。</p>
+            <p class="muted">届时大吧会发布专属链接，请持续关注。</p>
+          </div>
+          <div class="card mechanism">
+            <h3>【凑套】是什么？</h3>
+            <p>粉丝为了一定拿到盛艾敬的平台特典，买齐一整个团所有成员的平台特典。比如团有 9 人，就买 9 张凑成一套。</p>
+            <p>通常在拼车里由车主统一去凑。</p>
+          </div>
+        </div>
+
+        <div class="warn-box">
+          <b>特别注意：</b>专辑的固配小卡无法凑套。不管买哪一种专辑都会送，也一定是随机的；能凑套的通常是平台特典，而不是专辑自带随机卡。
+        </div>
+      </div>
+    </section>
+
+    <!-- 小卡类型 -->
+    <section id="cards">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">CARD GUIDE</div>
+          <h2>常见小卡类型全科普</h2>
+          <p>按获取方式整理，不同卡的来源和获取条件不一样。</p>
+        </div>
+        <div class="card">
+          <div class="card-guide">
+            <div class="card-guide-item">
+              <h3>专辑卡</h3>
+              <p>专辑卡就是专辑里自带的小卡，买专辑就能拿到。不同版本的卡不一样，具体数量和卡面可以在官方公布的专辑配置里查到。</p>
+              <p>专辑卡里还有随机卡，也就是买专辑像开盲盒，每张专辑随机塞入一位成员的卡。也有视频把专辑卡分为氛围布卡和随机卡两种。</p>
+            </div>
+            <div class="card-guide-item">
+              <h3>特典卡</h3>
+              <p>特典卡是不同平台为了刺激销量，在专辑里随机小卡之外额外赠送的卡。不同平台送的特典卡不一样，有时会有烫金、透卡等特殊工艺，而且通常有数量限制。</p>
+            </div>
+            <div class="card-guide-item">
+              <h3>签售卡</h3>
+              <p>签售卡是爱豆回归后开签售会时送的卡。签售专辑比普通专辑贵不少，买签售专辑的人有机会被抽中，和爱豆进行签售。</p>
+            </div>
+            <div class="card-guide-item">
+              <h3>周边卡</h3>
+              <p>周边卡是买周边产品时附赠的小卡，常见的有代言卡、快闪卡等。快闪卡是在快闪活动中购买产品后得到的卡。</p>
+            </div>
+            <div class="card-guide-item">
+              <h3>打歌卡</h3>
+              <p>打歌卡是爱豆上打歌节目时，现场粉丝能拿到的卡。不是所有公司都有打歌卡。因为要参加线下现场才能拿到，所以比较稀缺，价格也比较高。</p>
+            </div>
+            <div class="card-guide-item">
+              <h3>满额卡</h3>
+              <p>在爱豆公司举办的活动中，消费达到一定金额后赠送的卡。</p>
+            </div>
+            <div class="card-guide-item">
+              <h3>会员卡</h3>
+              <p>加入官方俱乐部后，会员礼里附赠的小卡。</p>
+            </div>
+            <div class="card-guide-item">
+              <h3>入场卡</h3>
+              <p>购买某些票价档位后，入场时赠送的入场礼里的卡。</p>
+            </div>
+            <div class="card-guide-item">
+              <h3>应援棒卡</h3>
+              <p>买应援棒时赠送的小卡。</p>
+            </div>
+            <div class="card-guide-item">
+              <h3>台历卡</h3>
+              <p>年末出的台历里附赠的小卡。</p>
+            </div>
+            <div class="card-guide-item">
+              <h3>星光卡</h3>
+              <p>在平台线上抽卡节目里抽到的卡。</p>
+            </div>
+            <div class="card-guide-item">
+              <h3>自制卡</h3>
+              <p>粉丝自己印的卡，一般不视为官方卡。</p>
+            </div>
+          </div>
+          <div class="warn-box" style="margin-top:12px">以上为常见小卡类型整理；本次回归具体卡面、数量、工艺和获取方式，以盛艾敬大吧及平台公告为准。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 渠道 -->
+    <section id="channel">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">CHANNELS</div>
+          <h2>中输销量从哪些渠道来？</h2>
+          <p>平台可以有很多，但本次个人中输的关键是：从盛艾敬大吧发布的专属链接进入。</p>
+        </div>
+
+        <div class="card">
+          <h3>常见平台包括</h3>
+          <div class="platform-grid">
+            <div class="platform-item">@一直娱（yzy）</div>
+            <div class="platform-item">@Yetimall（液体猫 / yeti）</div>
+            <div class="platform-item">@Ktown4u（K4）</div>
+            <div class="platform-item">@楠艺音乐（楠艺）</div>
+            <div class="platform-item">@艾肯音乐（艾肯）</div>
+            <div class="platform-item">@偶像便利店（偶店）</div>
+            <div class="platform-item">@熊宝也妖娆（熊宝）</div>
+            <div class="platform-item">@PINKYPOP-（PINKY）</div>
+            <div class="platform-item">@MAKESTAR CO（MS）</div>
+            <div class="platform-item">@StarRiver 星河集美（星河集美）</div>
+            <div class="platform-item">@京东（JD）</div>
+          </div>
+          <p class="platform-note">这些平台仅供参考，在以上平台购买是否计入中输均要以大吧是否和平台合作开链接为准。</p>
+          <p class="muted" style="margin-top:10px">此外还有 Yes24、Weverse、爱豆驿站等平台；平台名称和合作情况以本次大吧公告为准。</p>
+        </div>
+
+        <div class="channel-list">
+          <div class="channel"><h4>海外正规代购平台</h4><p>Ktown4u、Yes24、Weverse 等。</p></div>
+          <div class="channel"><h4>国内授权平台</h4><p>一直娱、Yetimall（液体猫）、PinkyPop、熊宝、爱豆驿站、楠艺、艾肯、偶店、MS、星河集美等。</p></div>
+          <div class="channel"><h4>大吧拼车链接</h4><p>通过粉丝后援会统一购买，计入对应团或成员的个人中输。</p></div>
+        </div>
+
+        <div class="warn-box">
+          <b>渠道注意：</b>非大吧官方专属代购链接购买的专辑，可能不计入本次个人中输；不建议通过自行在平台散单、代购散单、队友链接、直播间等渠道购买。只点大吧官方发布的链接，不要点陌生转发链接。
+        </div>
+        <div class="card">
+          <h3>安全与售后提醒</h3>
+          <ul class="safety-list">
+            <li>未成年人请先经过监护人同意后再购买。</li>
+            <li>售后问题请保留完整开箱视频，再找平台客服或车主处理。</li>
+            <li>不要向陌生私人账户大额转账；拼车优先选择可追溯、有凭证的交易方式。</li>
+            <li>链接、价格、特典和截止时间如有变动，以盛艾敬大吧最新公告为准。</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>平台很多，为什么还要走大吧链接？</h3>
+          <p>因为个人中输需要对应大吧的统计口径。自己在平台搜索散单，可能只计入平台或团体总销量，不一定计入盛艾敬个人中输。</p>
+          <div class="ok-box">最稳妥的做法：先看大吧微博公告 → 点专属链接 → 再选平台、版本和特典 → 保存订单凭证。</div>
+        </div>
+
+        <!-- 大吧科普图展示区已按要求删除 -->
+      </div>
+    </section>
+
+    <!-- 时间节点 -->
+    <section id="timeline">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">TIMELINE</div>
+          <h2>回归冲刺时间节点</h2>
+          <p>具体日期以大吧公告为准，下面是常见节点。</p>
+        </div>
+        <div class="card">
+          <div class="timeline">
+            <div class="tl-item"><b>预售开启</b><p>大吧放出专属链接，开始统计首批中输。</p></div>
+            <div class="tl-item"><b>首日</b><p>首日数据是重要参考，有余力建议尽早下单。</p></div>
+            <div class="tl-item"><b>首周截止</b><p>首周销量统计节点，具体以大吧公告为准。</p></div>
+            <div class="tl-item"><b>二批 / 补量窗口</b><p>部分平台会开放二批，适合补量或补特典。</p></div>
+            <div class="tl-item"><b>最终统计截止</b><p>截止后下单可能不计入本次大吧汇总。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">FAQ</div>
+          <h2>新手最常问的问题</h2>
+        </div>
+        <details open>
+          <summary>第一次买中输，第一步应该做什么？</summary>
+          <p>先看盛艾敬大吧微博置顶或本次回归中输公告，确认专属购买链接、合作平台、专辑版本、特典规则和截止时间；不要先自己去平台搜索散单。</p>
+        </details>
+        <details>
+          <summary>我自己在平台搜专辑买，算盛艾敬个人中输吗？</summary>
+          <p>不一定。只有从盛艾敬大吧专属链接进入、且大吧统计口径包含该订单，才更可能计入个人中输。自己搜索散单可能只计入团体总销量。</p>
+        </details>
+        <details>
+          <summary>中输和普通买专辑有什么区别？</summary>
+          <p>中输更强调通过大吧指定渠道购买，并按大吧统计口径计入团体或成员个人销量；普通自行购买是否计入中输，要看链接来源、平台合作和大吧统计规则。</p>
+        </details>
+        <details>
+          <summary>什么是裸专？</summary>
+          <p>裸专通常指只有专辑本体，不含平台特典、大吧特典或其他捆绑制品。不同平台和版本的“裸专”配置可能不同，以下单页和大吧公告为准。</p>
+        </details>
+        <details>
+          <summary>专辑卡、特典卡和预售卡有什么区别？</summary>
+          <p>专辑卡是专辑自带的随机小卡；特典卡是平台或大吧在专辑之外额外赠送的卡；预售卡是预售期间下单才可能获得的额外礼。具体数量、卡面和获取条件以官方配置及大吧公告为准。</p>
+        </details>
+        <details>
+          <summary>单封指定是不是一定能拿到盛艾敬小卡？</summary>
+          <p>不一定。单封指定只保证封面是盛艾敬；专辑固配小卡和平台特典卡仍可能是随机或其他成员，要看具体商品机制。</p>
+        </details>
+        <details>
+          <summary>特典指定是不是一定能拿到盛艾敬？</summary>
+          <p>平台特典指定通常表示平台特典卡为盛艾敬，但专辑封面和专辑固配小卡不一定是盛艾敬。</p>
+        </details>
+        <details>
+          <summary>拼车为什么要凑套？</summary>
+          <p>因为平台特典常按整套成员发放。买齐一整个团的平台特典，才能保证盛艾敬对应的那张特典卡被拿到；通常由车主统一凑。</p>
+        </details>
+        <details>
+          <summary>拼邮和拼车有什么区别？</summary>
+          <p>拼邮主要是同地区粉丝凑满一车、平摊国际和国内邮费；拼车主要是为了单封、平台特典、凑套和车位分配。两者经常一起出现，但目的不同。</p>
+        </details>
+        <details>
+          <summary>拼车车主不肯给订单凭证怎么办？</summary>
+          <p>风险较高，建议不要上车。正规车主通常可以提供订单截图、下单时间和平台信息，敏感个人信息可打码。</p>
+        </details>
+        <details>
+          <summary>运回、拆卡、不运回有什么区别？</summary>
+          <p>运回是专辑实物完整寄回；拆卡是在海外拆封后把小卡、特典等寄回，专辑本体可能不寄回；不运回主要用于冲销量，实物不寄回，特典分发方式以大吧或车主规则为准。</p>
+        </details>
+        <details>
+          <summary>不运回算不算销量？</summary>
+          <p>只要是大吧合作预售链接下单，通常计入销量；本次是否计入个人中输，以大吧公告为准。</p>
+        </details>
+        <details>
+          <summary>不运回有没有被骗风险？</summary>
+          <p>正规站子和平台链接通常风险较低，只是没有实体专辑本体，特典一般会正常分发；私人不运回、陌生转账或没有凭证的拼车要谨慎参与。</p>
+        </details>
+        <details>
+          <summary>同一个账号可以用多个链接下单吗？会影响销量吗？</summary>
+          <p>可以。只要都是盛艾敬大吧发布的正规专属链接，正常都会计入对应中输；但不要为了凑单在陌生链接或非官方渠道重复购买。</p>
+        </details>
+        <details>
+          <summary>下单后可以修改地址或退款吗？</summary>
+          <p>未发货前应尽快联系平台客服、大吧或车主确认能否修改地址，能否修改以平台规则为准。退款订单可能被销量榜单剔除，非必要不要退款；确实需要取消时，先确认退款流程和销量影响。</p>
+        </details>
+        <details>
+          <summary>为什么要保存订单截图和开箱视频？</summary>
+          <p>订单截图、订单号和支付记录可用于大吧统计、拼车凭证和售后核对；收到专辑后建议录开箱视频，遇到缺卡、破损、错发时更容易申请售后。</p>
+        </details>
+        <details>
+          <summary>散单真的完全不计个人中输吗？</summary>
+          <p>通用平台散单通常只统计团体总销量，没有成员拆分数据，无法用于盛艾敬个人拉表。想冲个人中输，一定要走大吧指定单链。</p>
+        </details>
+        <details>
+          <summary>后期再贩专辑可以冲出道首批中输吗？</summary>
+          <p>通常不可以。后期再贩或补货销量会计入后续周期，不能替代回归首批/初动核心数据，权重也较低；首批回归期的专属链接最重要。</p>
+        </details>
+        <details>
+          <summary>可以找代拍或借用别人账号吗？</summary>
+          <p>不建议把账号、身份证、支付信息或收货信息交给陌生人。如确需协助，优先通过大吧或正规渠道确认，并保留订单凭证；私下代拍、陌生转账和共享账号都有诈骗、信息泄露和售后无门的风险。</p>
+        </details>
+        <details>
+          <summary>预算有限怎么买？</summary>
+          <p>优先选择大吧链接、基础版本或不运回，量力而行。中输重要，但不要透支生活费或影响正常学习生活。</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- 同担交流：跳转盛艾敬超话，不自行搭建 UGC 留言板 -->
+    <section id="community">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">COMMUNITY</div>
+          <h2>同担交流区</h2>
+          <p>如若还有问题，可以去这里交流解答疑问哦。</p>
+        </div>
+
+        <div class="cloud-board">
+          <div class="cloud-board-icon" aria-hidden="true">
+            <svg><use href="#i-chat"></use></svg>
+          </div>
+          <h3>去盛艾敬超话继续交流</h3>
+          <p>下单、拼车、特典、物流等问题都可以在超话里搜索已有解答，也可以直接发帖询问同担。</p>
+          <div class="cloud-actions">
+            <a class="btn btn-primary" href="https://m.weibo.cn/p/1008089b45b4c1079aed778f8cb2d21126daf0" target="_blank" rel="noopener noreferrer">点击进入盛艾敬超话 →</a>
+          </div>
+          <ul class="cloud-notes">
+            <li>超话内交流请遵守微博和超话规则，文明提问、理性讨论。</li>
+            <li>不要发布手机号、QQ/微信、身份证、住址、学校、收款码或他人隐私。</li>
+            <li>购买渠道、特典配置、截止时间和销量口径，仍以盛艾敬大吧最新公告为准。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="bar-name">@盛艾敬AIJING__ArtJewelry</div>
+      <p>本页为同担科普工作版，所有购买规则、链接、截止时间和特典配置，请以盛艾敬大吧最新公告为准。</p>
+      <p>本页不组织集资、不代收款项；购买完全自愿，请理性消费、量力而行，不要影响正常学习与生活。</p>
+      <p>理性消费，量力支持；一起给盛艾敬稳稳的第一次中输。</p>
+    </div>
+  </footer>
+
+  <!-- 三种购买方式详情 -->
+  <div class="route-overlay" id="routeOverlay" aria-hidden="true">
+    <div class="route-top">
+      <button class="icon-btn" id="closeRoute" type="button" aria-label="返回">‹</button>
+      <h2 id="routeTitle">购买方式详情</h2>
+    </div>
+
+    <div class="route-panel" data-panel="direct">
+      <div class="route-hero">
+        <h2>个人直买：自己下单最稳</h2>
+        <p>适合第一次买、不想拼车、希望自己掌握订单的同担。</p>
+      </div>
+      <div class="card">
+        <h3>一步步跟着做</h3>
+        <ol class="step-list">
+          <li><b>打开盛艾敬大吧微博</b><span>找到本次回归中输公告或置顶微博，确认是 @盛艾敬AIJING__ArtJewelry 发布。<br><a href="https://weibo.com/u/6567243885" target="_blank" rel="noopener noreferrer">点这里直接打开盛艾敬大吧微博主页 →</a></span></li>
+          <li><b>点击大吧专属预售链接</b><span>不要自己去平台搜索商品后直接下单；从专属链接进入，才更便于统计个人中输。</span></li>
+          <li><b>选择专辑版本</b><span>先看预算和需求：Mini/正规、裸专/单封/团封/PB/电子专/KIT，具体以大吧公告为准。</span></li>
+          <li><b>选择特典和收货方式</b><span>看清平台特典、大吧特典、1+1、凑套规则，以及运回、拆卡或不运回。</span></li>
+          <li><b>填写收货和清关信息</b><span>跨境购买通常需要真实姓名、手机号、身份证信息和地址，按页面提示填写。</span></li>
+          <li><b>核对订单后付款</b><span>确认商品来源、版本、数量、特典、金额和收货信息，再完成支付。</span></li>
+          <li><b>保存订单凭证</b><span>付款后立刻保存订单截图、订单号、商品页和支付记录，方便大吧统计或售后。</span></li>
+          <li><b>等待物流并保留开箱视频</b><span>关注出库、清关、国内派送；收到专辑后建议录开箱视频，缺卡或破损可凭视频售后。</span></li>
+        </ol>
+      </div>
+      <div class="warn-box"><b>关键红线：</b>不要从队友吧链接、陌生散代、黄牛私单或来源不明的现货链接购买。</div>
+    </div>
+
+    <div class="route-panel" data-panel="group">
+      <div class="route-hero green">
+        <h2>拼车购买：稳拿盛艾敬车位</h2>
+        <p>适合想拿盛艾敬对应成员卡、平台特典，同时平摊国际运费的同担。</p>
+      </div>
+      <div class="card">
+        <h3>拼车完整流程</h3>
+        <ol class="step-list">
+          <li><b>找正规车帖</b><span>优先看大吧、官方同担群或高信誉车主发布的拼车帖。</span></li>
+          <li><b>先核验下单渠道</b><span>第一句就问：是不是用盛艾敬大吧专属链接下单？能不能提供订单凭证？不能确认就不要上车。</span></li>
+          <li><b>看清车辆规则</b><span>确认平台、特典种类、一车几本、是否凑套、是否调价、是否带人、运回/拆卡/不运回。</span></li>
+          <li><b>选择盛艾敬车位</b><span>报名对应成员位置，确认锁位后再付款；热门位可能调价，冷门位可能需要带人。</span></li>
+          <li><b>按规则付款</b><span>优先使用有担保或可追溯的交易方式，避免直接给陌生私人账户大额转账。</span></li>
+          <li><b>车主统一下单</b><span>车主应从大吧专属链接统一购买，并保存订单截图、订单号和支付凭证。</span></li>
+          <li><b>到货分货</b><span>专辑到国内车主处后，车主按车位分货；运回专通常需要补国内邮费，拆卡专主要寄卡。</span></li>
+          <li><b>收货留证</b><span>收到快递时录开箱视频，确认小卡、特典和包装是否完整。</span></li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>先分清：拼邮和拼车不是一回事</h3>
+        <p><b>拼邮：</b>购买韩国专辑通常包含国际邮费和国内邮费，同地区粉丝一起凑满一车、平摊邮费，主要是为了省钱。</p>
+        <p><b>拼车：</b>主要为了购买单封、各平台特典、凑套和分配车位；平台规定买够一定本数后才能自动凑套，具体本数以本次平台规则为准。</p>
+        <div class="calc">举例：一车专辑共 7 本<br>A 要 3 本，B 要 2 本，C 要 1 本，D 要 1 本<br>四人沟通好后即可拼邮，邮费按规则平摊。</div>
+        <p class="muted">拼邮常见流程：转账 → 下单 → 订单记录（也可先看下单记录后转账，具体看车主规则）→ 到货录开箱视频 → 补邮 → 打包发货。</p>
+      </div>
+
+      <div class="card">
+        <h3>拼车必须先问：在哪个站子下单？</h3>
+        <p>拼车有车主和车员，车主可能决定在哪个平台或站子下单；如果拼不同特典，也可能轮流在不同站子下单后合并购买。</p>
+        <div class="warn-box"><b>关键：</b>在哪个站子下单，一车销量通常全部计入该站子。想给盛艾敬冲个人中输，一定要确认车主使用的是盛艾敬大吧专属链接，而不是其他成员站子或普通散单链接。</div>
+      </div>
+
+      <div class="card">
+        <h3>带人 / 带专是什么？</h3>
+        <p><b>带人：</b>带这张专辑或卡没有拼齐的成员，和大吧所开的 1+1 逻辑类似；盛艾敬位是否需要带人，以本次车帖和大吧规则为准。</p>
+        <p><b>带专：</b>一专一卡。例如平台规定买 4 本专送 6 张特典卡，就需要有人带专；盛艾敬位是否需要带专，也要看具体平台活动。</p>
+      </div>
+
+      <div class="card">
+        <h3>调价怎么算？（仅为算法举例）</h3>
+        <p>假设一车总价 424 元、共 6 本，盛艾敬位（有时候会用年龄数字代称车位；艾敬团内年龄排第九，常用“9”代指）调价系数为 1.05 / 1.1 / 1.2：</p>
+        <div class="calc">424 ÷ 6 × 1.05 ≈ 74.20 元<br>424 ÷ 6 × 1.1 ≈ 77.73 元<br>424 ÷ 6 × 1.2 = 84.80 元</div>
+        <p class="muted">实际团人数、总价、特典本数和调价系数都不同，不能直接套用；热门位的调价一般会比较高，但如果超过合理范围请谨慎上车。</p>
+      </div>
+
+      <div class="card">
+        <h3>拼车术语速查</h3>
+        <div class="term-grid">
+          <div><b>车主</b>发起拼车、负责下单和分货的人。</div>
+          <div><b>车员</b>参与拼车、购买车位的人。</div>
+          <div><b>车位</b>对应成员位置，买哪个位就按规则拿对应卡；盛艾敬也常用年龄数字“9”代指。</div>
+          <div><b>调价</b>热门位加价、冷门位减价，平衡整车价格。</div>
+          <div><b>带人</b>带没有拼齐的成员或卡。</div>
+          <div><b>带专</b>带专辑，通常和平台满赠/凑套规则有关。</div>
+          <div><b>锁位</b>确认位置后不再给别人。</div>
+          <div><b>跳车</b>付款后反悔跑路，饭圈大忌。</div>
+          <div><b>炸车</b>拼不齐导致取消。</div>
+          <div><b>扫尾</b>防止炸车，由人承担没拼出去的专辑和卡。</div>
+          <div><b>平台裸专</b>有小卡，只有专辑和内置卡。</div>
+          <div><b>二手裸专</b>拆过的专辑，通常没有卡。</div>
+          <div><b>砖 / 专</b>饭圈常用谐音，指专辑。</div>
+          <div><b>余</b>剩下没有拼齐的位置或专辑。</div>
+          <div><b>tq / 提确</b>提前确认收货或提前确认款项。</div>
+          <div><b>出物超</b>出物超话或个人周边中转站，用于收出专辑、小卡等。</div>
+        </div>
+        <p class="muted" style="margin-top:10px">公共社媒平台对部分饭圈词汇较敏感，所以大家常用谐音、缩写或 emoji 代替。</p>
+      </div>
+      <div class="warn-box"><b>注意：</b>拼车只解决“车位和特典分配”，不能保证专辑固配随机小卡一定是盛艾敬；固配小卡始终随机。</div>
+    </div>
+
+    <div class="route-panel" data-panel="host">
+      <div class="route-hero orange">
+        <h2>自己开车：组织同担统一购买</h2>
+        <p>适合熟悉流程、愿意统计和对接物流的同担；新手建议先拼几次车再尝试。</p>
+      </div>
+      <div class="card">
+        <h3>开车完整流程</h3>
+        <ol class="step-list">
+          <li><b>发布开车帖</b><span>写清购买渠道、大吧专属链接、平台、专辑版本、特典种类、价格、国际邮费分摊、截止时间和调价规则。</span></li>
+          <li><b>找车员</b><span>可带调价图或文案，在超话、小红书、抖音、同担群等渠道寻找车员；发帖时注意平台规则和隐私安全。</span></li>
+          <li><b>收集车员报名</b><span>登记每位车员的昵称、车位、联系方式、想要运回/拆卡/不运回的方式。</span></li>
+          <li><b>收款并核对数量</b><span>确认总本数符合平台凑套规则，避免少买、错买或无法凑套。</span></li>
+          <li><b>统一从大吧链接下单</b><span>必须使用盛艾敬大吧专属链接，保存全部订单截图、订单号和支付记录。</span></li>
+          <li><b>同步物流进度</b><span>跟进出库、国际运输、清关和国内派送，及时在车群同步。</span></li>
+          <li><b>到货开箱分货</b><span>到货后拍完整开箱视频，按车位分配专辑、小卡和特典。</span></li>
+          <li><b>补邮并寄出</b><span>车员补国内运费后寄出，保留快递单号；缺卡、破损、错发要及时联系平台或车主处理。</span></li>
+        </ol>
+      </div>
+      <div class="ok-box"><b>车主最重要的责任：</b>所有订单都要能证明来自盛艾敬大吧专属链接，避免销量跑到其他成员或其他渠道。</div>
+    </div>
+  </div>
+
+  <script>
+    /* ===== 三种购买方式详情 ===== */
+    const overlay = document.getElementById('routeOverlay');
+    const routeTitle = document.getElementById('routeTitle');
+    const routeTitles = {
+      direct: '个人直买 · 分步指引',
+      group: '拼车购买 · 分步指引',
+      host: '自己开车 · 分步指引'
+    };
+
+    function openRoute(type) {
+      document.querySelectorAll('.route-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.dataset.panel === type);
+      });
+      routeTitle.textContent = routeTitles[type] || '购买方式详情';
+      overlay.classList.add('open');
+      overlay.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      overlay.scrollTop = 0;
+    }
+    function closeRoute() {
+      overlay.classList.remove('open');
+      overlay.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+    document.querySelectorAll('[data-route]').forEach(btn => {
+      btn.addEventListener('click', () => openRoute(btn.dataset.route));
+    });
+    document.getElementById('closeRoute').addEventListener('click', closeRoute);
+    overlay.addEventListener('click', event => {
+      if (event.target === overlay) closeRoute();
+    });
+
+  </script>
+
+
+  <script>
+    (function () {
+      const gate = document.getElementById('accessGate');
+      const form = document.getElementById('accessForm');
+      const input = document.getElementById('accessPwd');
+      const error = document.getElementById('accessError');
+      const storageKey = 'aijing_access_0424_v1';
+
+      function unlockGate() {
+        gate.classList.add('unlocked');
+        document.body.style.overflow = '';
+        try { localStorage.setItem(storageKey, '1'); } catch (e) {}
+      }
+
+      let alreadyUnlocked = false;
+      try { alreadyUnlocked = localStorage.getItem(storageKey) === '1'; } catch (e) {}
+      if (alreadyUnlocked) {
+        unlockGate();
+      } else {
+        document.body.style.overflow = 'hidden';
+        setTimeout(() => input.focus(), 350);
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        if (input.value.trim() === '0424') {
+          error.hidden = true;
+          unlockGate();
+        } else {
+          error.hidden = false;
+          gate.classList.remove('shake');
+          void gate.offsetWidth;
+          gate.classList.add('shake');
+          input.select();
+        }
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('navToggle');
+      const links = document.getElementById('navLinks');
+      if (!toggle || !links) return;
+
+      function setOpen(open) {
+        links.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? '关闭导航菜单' : '打开导航菜单');
+      }
+
+      toggle.addEventListener('click', function (event) {
+        event.stopPropagation();
+        setOpen(!links.classList.contains('open'));
+      });
+
+      links.addEventListener('click', function (event) {
+        if (event.target.closest('a')) setOpen(false);
+      });
+
+      document.addEventListener('click', function (event) {
+        if (!links.contains(event.target) && !toggle.contains(event.target)) {
+          setOpen(false);
+        }
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') setOpen(false);
+      });
+
+      const desktopQuery = window.matchMedia('(min-width: 761px)');
+      if (desktopQuery.addEventListener) {
+        desktopQuery.addEventListener('change', function (event) {
+          if (event.matches) setOpen(false);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
